@@ -23,7 +23,7 @@
     html, body {
       width: 100%;
       max-width: 100vw;
-      overflow-x: clip;
+      overflow-x: hidden;
       background: radial-gradient(circle at top right, #152238 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
@@ -33,104 +33,80 @@
     header {
       position: sticky; top: 0; z-index: 30;
       background: rgba(9, 13, 20, 0.96);
-      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      width: 100%;
     }
 
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .brand > div { min-width: 0; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid; place-items: center; font-size: 20px;
     }
     .brand h1 { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand span { font-size: 0.7rem; color: var(--accent); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand span { font-size: 0.7rem; color: var(--accent); display: block; }
     .hdr-meta { flex-shrink: 0; text-align: right; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
 
-    .container {
-      width: 100%; max-width: 1060px; margin: 0 auto; padding: 12px;
-      display: grid; gap: 12px; min-width: 0;
-    }
+    .container { width: 100%; max-width: 1020px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
 
-    .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    @media (min-width: 641px) { .tabs { grid-template-columns: repeat(4, 1fr); } }
+
     .tab-btn {
       background: var(--panel); border: 1px solid var(--border); color: var(--muted);
-      padding: 10px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; min-width: 0; min-height: 44px; touch-action: manipulation;
+      padding: 11px 8px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; min-height: 44px;
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(124,77,255,0.2));
+      background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(124,77,255,0.22));
       border-color: var(--accent); color: var(--text);
     }
 
     .card {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; min-width: 0; width: 100%; overflow: hidden;
+      border-radius: 14px; padding: 14px; width: 100%; min-width: 0;
     }
-    .card h2 {
-      font-size: 0.96rem; margin-bottom: 12px; color: var(--accent);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 640px) {
-      .grid-3 { grid-template-columns: 1fr; }
-      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
-    input, select {
-      width: 100%; max-width: 100%; background: var(--bg); border: 1px solid var(--border);
-      color: var(--text); padding: 9px 11px; border-radius: 9px; font-size: 0.9rem; outline: none;
-    }
+    .card h2 { font-size: 0.96rem; margin-bottom: 10px; color: var(--accent); }
 
     .floor-bar {
       display: flex; flex-direction: column; gap: 8px;
       background: var(--panel-2); padding: 10px; border-radius: 11px;
-      border: 1px solid var(--border); margin-bottom: 10px; min-width: 0;
+      border: 1px solid var(--border); margin-bottom: 10px;
     }
-    .floor-pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-    .floor-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .floor-pills, .floor-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
     .pill {
       background: var(--bg); border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; touch-action: manipulation;
+      padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .pill.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.12); }
+    .pill.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.14); }
 
     .toolbox {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 6px; margin-bottom: 10px; width: 100%;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px;
     }
+    @media (min-width: 560px) { .toolbox { grid-template-columns: repeat(4, 1fr); } }
+
     .tool-btn {
       background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
-      padding: 9px 6px; border-radius: 10px; font-size: 0.76rem; font-weight: 700;
+      padding: 10px 6px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      min-height: 56px; touch-action: manipulation;
     }
-    .tool-btn span.ico { font-size: 1.2rem; }
-    .tool-btn.active { border-color: var(--ok); background: rgba(0, 230, 118, 0.14); }
+    .tool-btn span.ico { font-size: 1.25rem; }
+    .tool-btn.active { border-color: var(--ok); background: rgba(0, 230, 118, 0.16); }
 
     .board-wrap {
-      width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
       background: #06090f; border: 1px solid var(--border); border-radius: 12px; padding: 10px;
     }
     .grid-board {
-      display: grid;
-      grid-template-columns: repeat(16, 28px);
-      grid-template-rows: repeat(12, 28px);
-      gap: 2px;
-      width: max-content;
-      user-select: none;
+      display: grid; grid-template-columns: repeat(12, 30px); grid-template-rows: repeat(10, 30px);
+      gap: 3px; width: max-content; margin: 0 auto;
     }
     .cell {
-      width: 28px; height: 28px; border-radius: 4px;
-      background: #101724; border: 1px solid #1b263b;
-      display: grid; place-items: center; font-size: 13px; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 5px;
+      background: #101724; border: 1px solid #1e2c44;
+      display: grid; place-items: center; font-size: 14px; cursor: pointer;
     }
     .cell.wall { background: #d84315; }
     .cell.pillar { background: #546e7a; }
@@ -141,39 +117,45 @@
 
     .btn {
       border: none; border-radius: 10px; padding: 10px 12px; font-weight: 700;
-      font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center;
-      justify-content: center; gap: 6px; min-height: 40px; touch-action: manipulation;
+      font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #0091ea); color: #03101c; }
     .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
 
-    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    @media (min-width: 641px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    @media (min-width: 641px) { .stats { grid-template-columns: repeat(4, 1fr); } }
     .stat-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px; text-align: center; }
     .stat-box .num { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
     .stat-box .lbl { font-size: 0.72rem; color: var(--muted); }
 
-    .cat-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .mat-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 11px; display: grid; gap: 4px; }
-    .mat-card .stage { font-size: 0.68rem; color: var(--accent); text-transform: uppercase; font-weight: 700; }
-    .mat-card .name { font-weight: 700; font-size: 0.9rem; }
-    .mat-card .desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
-    .mat-card .yield { font-size: 0.75rem; color: var(--ok); margin-top: 3px; font-weight: 600; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 641px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
-    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 540px; }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 10px; border-radius: 9px; font-size: 0.9rem;
+    }
+
+    .cat-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media (min-width: 641px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .mat-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 11px; }
+    .mat-card .stage { font-size: 0.68rem; color: var(--accent); text-transform: uppercase; font-weight: 700; }
+    .mat-card .name { font-weight: 700; font-size: 0.92rem; margin: 2px 0; }
+    .mat-card .desc { font-size: 0.78rem; color: var(--muted); }
+    .mat-card .yield { font-size: 0.75rem; color: var(--ok); margin-top: 4px; font-weight: 700; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 500px; }
     th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
     .qty { color: var(--ok); font-weight: 800; white-space: nowrap; }
-    .price-input { width: 92px; padding: 5px 7px; font-size: 0.82rem; }
+    .price-input { width: 88px; padding: 6px; font-size: 0.82rem; }
     .total-bar {
       margin-top: 12px; padding: 12px; border-radius: 11px;
       background: var(--panel-2); border: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .total-val { font-size: 1.15rem; font-weight: 800; color: var(--ok); }
 
     .hidden { display: none; }
     .toast {
@@ -182,7 +164,6 @@
       font-weight: 800; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 60;
     }
     .toast.show { opacity: 1; }
-    .note { font-size: 0.75rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
   </style>
 </head>
 <body>
@@ -202,36 +183,35 @@
 </header>
 
 <main class="container">
-  <div class="tabs" id="tabsBar">
-    <button type="button" class="tab-btn active" data-tab="jogo">🎮 1. Montar Planta</button>
-    <button type="button" class="tab-btn" data-tab="config">⚙️ 2. Padrão da Obra</button>
-    <button type="button" class="tab-btn" data-tab="catalogo">🧱 3. Catálogo Geral</button>
-    <button type="button" class="tab-btn" data-tab="lista">🧾 4. Lista Total</button>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tb-jogo" onclick="openTab('jogo')">🎮 1. Montar Planta</button>
+    <button type="button" class="tab-btn" id="tb-config" onclick="openTab('config')">⚙️ 2. Padrão da Obra</button>
+    <button type="button" class="tab-btn" id="tb-catalogo" onclick="openTab('catalogo')">🧱 3. Catálogo Geral</button>
+    <button type="button" class="tab-btn" id="tb-lista" onclick="openTab('lista')">🧾 4. Lista Total</button>
   </div>
 
+  <!-- ABA 1 -->
   <section id="tab-jogo" class="card">
-    <h2>
-      <span>🎮 Estúdio de Construção (1 quadrado = 1m × 1m)</span>
-      <span style="font-size:0.74rem; color:var(--muted);">Toque ou arraste</span>
-    </h2>
+    <h2>🎮 Estúdio de Construção (1 quadrado = 1m × 1m)</h2>
+    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Toque nos quadrados da grade para montar paredes, pisos, portas e andares.</p>
 
     <div class="floor-bar">
       <div class="floor-pills" id="floorPills"></div>
       <div class="floor-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="btnAddFloor">+ Andar Vazio</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnDupFloor">📑 Duplicar Andar</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnDelFloor" style="color:var(--danger);">✖ Excluir Andar</button>
+        <button type="button" class="btn btn-secondary" onclick="addFloor(false)">+ Andar Vazio</button>
+        <button type="button" class="btn btn-secondary" onclick="addFloor(true)">📑 Duplicar Andar</button>
+        <button type="button" class="btn btn-secondary" style="color:var(--danger);" onclick="delFloor()">✖ Excluir Andar</button>
       </div>
     </div>
 
-    <div class="toolbox" id="toolbox">
-      <button type="button" class="tool-btn active" data-tool="wall"><span class="ico">🧱</span>Parede (1m)</button>
-      <button type="button" class="tool-btn" data-tool="pillar"><span class="ico">🏛️</span>Pilar/Coluna</button>
-      <button type="button" class="tool-btn" data-tool="floor"><span class="ico">🟫</span>Piso / Laje</button>
-      <button type="button" class="tool-btn" data-tool="door"><span class="ico">🚪</span>Porta</button>
-      <button type="button" class="tool-btn" data-tool="window"><span class="ico">🪟</span>Janela</button>
-      <button type="button" class="tool-btn" data-tool="stairs"><span class="ico">🪜</span>Escada</button>
-      <button type="button" class="tool-btn" data-tool="erase"><span class="ico">🧹</span>Borracha</button>
+    <div class="toolbox">
+      <button type="button" class="tool-btn active" id="tl-wall" onclick="setTool('wall')"><span class="ico">🧱</span>Parede</button>
+      <button type="button" class="tool-btn" id="tl-pillar" onclick="setTool('pillar')"><span class="ico">🏛️</span>Pilar</button>
+      <button type="button" class="tool-btn" id="tl-floor" onclick="setTool('floor')"><span class="ico">🟫</span>Piso / Laje</button>
+      <button type="button" class="tool-btn" id="tl-door" onclick="setTool('door')"><span class="ico">🚪</span>Porta</button>
+      <button type="button" class="tool-btn" id="tl-window" onclick="setTool('window')"><span class="ico">🪟</span>Janela</button>
+      <button type="button" class="tool-btn" id="tl-stairs" onclick="setTool('stairs')"><span class="ico">🪜</span>Escada</button>
+      <button type="button" class="tool-btn" id="tl-erase" onclick="setTool('erase')"><span class="ico">🧹</span>Borracha</button>
     </div>
 
     <div class="board-wrap">
@@ -240,103 +220,68 @@
 
     <div class="stats">
       <div class="stat-box"><div class="num" id="stFloors">1</div><div class="lbl">Pavimentos</div></div>
-      <div class="stat-box"><div class="num" id="stWalls">0 m</div><div class="lbl">Paredes Lineares</div></div>
-      <div class="stat-box"><div class="num" id="stArea">0 m²</div><div class="lbl">Área Construída</div></div>
-      <div class="stat-box"><div class="num" id="stPillars">0</div><div class="lbl">Pilares Estruturais</div></div>
+      <div class="stat-box"><div class="num" id="stWalls">0 m</div><div class="lbl">Paredes</div></div>
+      <div class="stat-box"><div class="num" id="stArea">0 m²</div><div class="lbl">Área Total</div></div>
+      <div class="stat-box"><div class="num" id="stPillars">0</div><div class="lbl">Pilares</div></div>
     </div>
 
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-      <button type="button" class="btn btn-secondary btn-sm" id="btnPresetCasa">🏠 Casa Térrea</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="btnPresetPredio">🏢 Prédio 3 Andares</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="btnResetBoard" style="color:var(--danger);">🗑️ Limpar Planta</button>
+      <button type="button" class="btn btn-secondary" onclick="loadCasa()">🏠 Casa Térrea</button>
+      <button type="button" class="btn btn-secondary" onclick="loadPredio()">🏢 Prédio 3 Andares</button>
+      <button type="button" class="btn btn-secondary" style="color:var(--danger);" onclick="limparTudo()">🗑️ Limpar</button>
     </div>
   </section>
 
+  <!-- ABA 2 -->
   <section id="tab-config" class="card hidden">
-    <h2>⚙️ Especificações Técnicas da Construção</h2>
+    <h2>⚙️ Padrão da Obra</h2>
     <div class="grid-3">
       <div>
-        <label>Pé-direito (Altura por andar em m)</label>
-        <input id="cfgHeight" type="number" step="0.1" min="1.8" max="6" value="2.8" />
+        <label>Altura por andar (m)</label>
+        <input id="cfgHeight" type="number" step="0.1" value="2.8" onchange="saveCfg()" />
       </div>
       <div>
-        <label>Tipo de Bloco / Tijolo</label>
-        <select id="cfgBrick">
-          <option value="8f">Tijolo Baiano 8 Furos (25 un/m²)</option>
-          <option value="6f">Tijolo Cerâmico 6 Furos (25 un/m²)</option>
-          <option value="bloco">Bloco Concreto Estrutural 14×19×39 (12,5 un/m²)</option>
-          <option value="celular">Bloco Concreto Celular 60×30 (5,5 un/m²)</option>
-          <option value="drywall">Drywall / Gesso Acartonado</option>
+        <label>Tijolo / Bloco</label>
+        <select id="cfgBrick" onchange="saveCfg()">
+          <option value="8f">Tijolo 8 furos (25 un/m²)</option>
+          <option value="bloco">Bloco Concreto (12,5 un/m²)</option>
+          <option value="celular">Bloco Celular (5,5 un/m²)</option>
         </select>
       </div>
       <div>
-        <label>Tipo de Fundação / Estrutura</label>
-        <select id="cfgStruct">
-          <option value="sapata">Sapata + Baldrame + Laje Treliçada</option>
-          <option value="predio">Fundação Profunda + Concreto Armado (Prédio)</option>
-          <option value="simples">Radier / Baldrame Simples</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="grid-3" style="margin-top:10px;">
-      <div>
-        <label>Revestimento de Piso</label>
-        <select id="cfgFloor">
-          <option value="ceramica">Cerâmica (+10% recorte)</option>
-          <option value="porcelanato">Porcelanato (+12% recorte)</option>
-          <option value="cimento">Cimento Queimado / Polido</option>
-        </select>
-      </div>
-      <div>
-        <label>Cobertura (Último Andar)</label>
-        <select id="cfgRoof">
-          <option value="fibro">Telha Fibrocimento Ondulada</option>
-          <option value="barro">Telha Cerâmica / Barro</option>
-          <option value="metal">Telha Metálica / Termoacústica</option>
-          <option value="imper">Laje Impermeabilizada</option>
-        </select>
-      </div>
-      <div>
-        <label>Acabamento das Paredes</label>
-        <select id="cfgWallFinish">
-          <option value="reboco_tinta">Chapisco + Reboco + Selador + Tinta</option>
-          <option value="massa_tinta">Reboco + Massa Corrida + Tinta Premium</option>
-          <option value="aparente">Tijolo / Bloco Aparente</option>
+        <label>Estrutura</label>
+        <select id="cfgStruct" onchange="saveCfg()">
+          <option value="sapata">Casa / Sobrado</option>
+          <option value="predio">Prédio (Concreto Armado)</option>
         </select>
       </div>
     </div>
   </section>
 
+  <!-- ABA 3 -->
   <section id="tab-catalogo" class="card hidden">
-    <h2>🧱 Enciclopédia de Materiais da Construção Civil</h2>
-    <input id="catSearch" type="text" placeholder="Buscar material..." style="margin-bottom:10px;" />
-    <div class="cat-filter" id="catFilters"></div>
+    <h2>🧱 Catálogo de Materiais</h2>
+    <input id="catSearch" type="text" placeholder="Buscar material (ex: cimento, tijolo, telha)..." oninput="renderCatalog()" />
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
+  <!-- ABA 4 -->
   <section id="tab-lista" class="card hidden">
-    <h2>
-      <span>🧾 Lista Completa de Materiais & Orçamento</span>
-      <button type="button" class="btn btn-primary btn-sm" id="btnCopyWhatsApp">📋 Copiar p/ WhatsApp</button>
-    </h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <h2 style="margin:0;">🧾 Lista Total & Orçamento</h2>
+      <button type="button" class="btn btn-primary" onclick="copyList()">📋 Copiar WhatsApp</button>
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Etapa</th>
-            <th>Material</th>
-            <th>Quantidade</th>
-            <th>Preço Unit. (R$)</th>
-            <th>Subtotal</th>
-          </tr>
+          <tr><th>Etapa</th><th>Material</th><th>Qtd</th><th>Preço Unit.</th><th>Subtotal</th></tr>
         </thead>
-        <tbody id="matTableBody"></tbody>
+        <tbody id="matBody"></tbody>
       </table>
     </div>
     <div class="total-bar">
-      <span style="color:var(--muted); font-size:0.85rem;">Estimativa total com preços informados:</span>
-      <span class="total-val" id="totalBudget">R$ 0,00</span>
+      <span style="color:var(--muted);font-size:0.85rem;">Total estimado:</span>
+      <strong id="totalVal" style="color:var(--ok);font-size:1.15rem;">R$ 0,00</strong>
     </div>
   </section>
 </main>
@@ -344,103 +289,183 @@
 <div id="toast" class="toast">Pronto!</div>
 
 <script>
-(function () {
-  const ROWS = 12, COLS = 16;
-  const STORAGE_KEY = 'obratech_studio_v4';
-
-  const CATALOG = [
-    { stage: '1. Estrutura', name: 'Cimento Portland CP-II / CP-IV (50 kg)', desc: 'Base para concreto, reboco e contrapiso.', yield: '~0,15 m³ concreto/saco' },
-    { stage: '1. Estrutura', name: 'Areia Média e Grossa Lavada', desc: 'Agregado para concreto e argamassas.', yield: '0,72 m³ por m³ concreto' },
-    { stage: '1. Estrutura', name: 'Brita 1 e 2', desc: 'Agregado graúdo para pilares, vigas e lajes.', yield: '0,75 m³ por m³ concreto' },
-    { stage: '1. Estrutura', name: 'Vergalhão CA-50 & Estribos CA-60', desc: 'Armadura de aço para estruturas e prédios.', yield: 'Conforme projeto' },
-    { stage: '2. Alvenaria', name: 'Tijolo Baiano / Bloco Concreto / Celular', desc: 'Vedação ou alvenaria estrutural.', yield: '12,5 a 25 un/m²' },
-    { stage: '3. Cobertura', name: 'Telhas Fibrocimento, Barro, Metálica ou Manta', desc: 'Proteção superior da edificação.', yield: 'Inclui caimento' },
-    { stage: '4. Acabamento', name: 'Pisos, Argamassa Colante, Tintas e PVC', desc: 'Revestimentos, elétrica e hidráulica.', yield: '+10–15% margem' }
+  var ROWS = 10, COLS = 12;
+  var ICONS = { wall: '🧱', pillar: '🏛️', floor: '🟫', door: '🚪', window: '🪟', stairs: '🪜' };
+  var CATALOG = [
+    { stage: '1. Estrutura', name: 'Cimento CP-II (50 kg)', desc: 'Concreto, reboco e contrapiso.', yield: '~0,15 m³ concreto/saco' },
+    { stage: '1. Estrutura', name: 'Areia Média e Brita 1', desc: 'Base para concreto armado e argamassa.', yield: '0,72 m³ areia / 0,75 m³ brita' },
+    { stage: '1. Estrutura', name: 'Vergalhão CA-50 e Estribos CA-60', desc: 'Ferragem para pilares, vigas e lajes.', yield: 'Conforme nº de andares' },
+    { stage: '2. Alvenaria', name: 'Tijolo 8 furos / Bloco Concreto', desc: 'Vedação ou alvenaria estrutural.', yield: '12,5 a 25 un/m²' },
+    { stage: '3. Cobertura', name: 'Telhas Fibrocimento / Barro / Metálica', desc: 'Proteção superior da obra.', yield: '+20% inclinação' },
+    { stage: '4. Acabamento', name: 'Piso Cerâmico / Porcelanato + Tinta', desc: 'Revestimento final e pintura.', yield: '+10% a 12% recorte' }
   ];
 
-  function createEmptyGrid(name) {
-    return { name, cells: Array.from({ length: ROWS }, () => Array(COLS).fill('')) };
+  function emptyGrid(name) {
+    var cells = [];
+    for (var r = 0; r < ROWS; r++) {
+      var row = [];
+      for (var c = 0; c < COLS; c++) row.push('');
+      cells.push(row);
+    }
+    return { name: name, cells: cells };
   }
 
-  function loadState() {
-    const fallback = {
-      currentFloor: 0,
-      tool: 'wall',
-      cfg: { height: 2.8, brick: '8f', struct: 'sapata', floor: 'ceramica', roof: 'fibro', wallFinish: 'reboco_tinta' },
-      prices: {},
-      floors: [createEmptyGrid('Térreo')]
-    };
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (!parsed || !Array.isArray(parsed.floors) || !parsed.floors.length) return fallback;
-      return { ...fallback, ...parsed, cfg: { ...fallback.cfg, ...(parsed.cfg || {}) }, prices: parsed.prices || {} };
-    } catch { return fallback; }
-  }
+  var state = {
+    currentFloor: 0,
+    tool: 'wall',
+    cfg: { height: 2.8, brick: '8f', struct: 'sapata' },
+    prices: {},
+    floors: [emptyGrid('Térreo')]
+  };
 
-  let state = loadState();
-  let isDrawing = false;
-  let lastKey = '';
-  let activeCat = 'Todas';
-
-  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
-  function toast(msg) {
-    const el = document.getElementById('toast');
+  function showToast(msg) {
+    var el = document.getElementById('toast');
     el.textContent = msg;
-    el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 2000);
+    el.className = 'toast show';
+    setTimeout(function () { el.className = 'toast'; }, 1800);
   }
 
-  function openTab(name) {
-    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-    const sec = document.getElementById('tab-' + name);
-    if (sec) sec.classList.remove('hidden');
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-    if (name === 'lista') renderMaterials();
-    if (name === 'catalogo') renderCatalog();
+  function openTab(tab) {
+    var ids = ['jogo', 'config', 'catalogo', 'lista'];
+    for (var i = 0; i < ids.length; i++) {
+      document.getElementById('tab-' + ids[i]).className = 'card' + (ids[i] === tab ? '' : ' hidden');
+      document.getElementById('tb-' + ids[i]).className = 'tab-btn' + (ids[i] === tab ? ' active' : '');
+    }
+    if (tab === 'catalogo') renderCatalog();
+    if (tab === 'lista') renderMaterials();
+  }
+
+  function setTool(tool) {
+    state.tool = tool;
+    var tools = ['wall', 'pillar', 'floor', 'door', 'window', 'stairs', 'erase'];
+    for (var i = 0; i < tools.length; i++) {
+      document.getElementById('tl-' + tools[i]).className = 'tool-btn' + (tools[i] === tool ? ' active' : '');
+    }
   }
 
   function renderFloors() {
-    const el = document.getElementById('floorPills');
-    el.innerHTML = state.floors.map((f, i) =>
-      `<button type="button" class="pill ${i === state.currentFloor ? 'active' : ''}" data-floor="${i}">${f.name}</button>`
-    ).join('');
-  }
-
-  function renderBoard() {
-    const board = document.getElementById('gridBoard');
-    const floor = state.floors[state.currentFloor] || state.floors[0];
-    const icons = { wall: '🧱', pillar: '🏛️', floor: '🟫', door: '🚪', window: '🪟', stairs: '🪜' };
-    let html = '';
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const v = floor.cells[r][c] || '';
-        html += `<div class="cell ${v}" data-r="${r}" data-c="${c}">${icons[v] || ''}</div>`;
-      }
+    var html = '';
+    for (var i = 0; i < state.floors.length; i++) {
+      html += '<button type="button" class="pill' + (i === state.currentFloor ? ' active' : '') + '" onclick="switchFloor(' + i + ')">' + state.floors[i].name + '</button>';
     }
-    board.innerHTML = html;
+    document.getElementById('floorPills').innerHTML = html;
   }
 
-  function paintCell(r, c) {
-    const floor = state.floors[state.currentFloor];
-    if (!floor || r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
-    const nextVal = state.tool === 'erase' ? '' : state.tool;
-    if (floor.cells[r][c] === nextVal) return;
-    floor.cells[r][c] = nextVal;
-    save();
+  function switchFloor(i) {
+    state.currentFloor = i;
+    renderFloors();
+    renderBoard();
+  }
+
+  function addFloor(dup) {
+    var idx = state.floors.length;
+    var name = idx + 'º Andar';
+    if (dup) {
+      var copy = state.floors[state.currentFloor].cells.map(function (r) { return r.slice(); });
+      state.floors.push({ name: name, cells: copy });
+      showToast(name + ' duplicado!');
+    } else {
+      state.floors.push(emptyGrid(name));
+      showToast(name + ' criado!');
+    }
+    state.currentFloor = idx;
+    renderFloors();
     renderBoard();
     updateStats();
   }
 
+  function delFloor() {
+    if (state.floors.length <= 1) return showToast('Mantenha o Térreo');
+    state.floors.splice(state.currentFloor, 1);
+    for (var i = 0; i < state.floors.length; i++) {
+      state.floors[i].name = i === 0 ? 'Térreo' : i + 'º Andar';
+    }
+    state.currentFloor = Math.min(state.currentFloor, state.floors.length - 1);
+    renderFloors();
+    renderBoard();
+    updateStats();
+    showToast('Andar removido');
+  }
+
+  function tapCell(r, c) {
+    var grid = state.floors[state.currentFloor].cells;
+    grid[r][c] = state.tool === 'erase' ? '' : state.tool;
+    renderBoard();
+    updateStats();
+  }
+
+  function renderBoard() {
+    var grid = state.floors[state.currentFloor].cells;
+    var html = '';
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var v = grid[r][c];
+        html += '<div class="cell ' + v + '" onclick="tapCell(' + r + ',' + c + ')">' + (ICONS[v] || '') + '</div>';
+      }
+    }
+    document.getElementById('gridBoard').innerHTML = html;
+  }
+
   function getMetrics() {
-    let wallM = 0, floorCells = 0, pillars = 0, doors = 0, windows = 0;
-    state.floors.forEach(f => f.cells.forEach(row => row.forEach(c => {
-      if (c === 'wall') wallM++;
-      else if (c === 'floor' || c === 'stairs') floorCells++;
-      else if (c === 'pillar') pillars++;
-      else if (c === 'door') doors++;
-      else if (c === 'window') windows++;
-    })));
-    const top = state.floors[state.floors.length - 1] || createEmptyGrid('Térreo');
-    let roofArea = 0;
-    top.cells.forEach(row => row.forEach(c => { if (c) roofArea++; }));
-    const builtArea = floorCells + wallM + pilla
+    var walls = 0, floors = 0, pillars = 0, doors = 0, windows = 0;
+    for (var i = 0; i < state.floors.length; i++) {
+      var cells = state.floors[i].cells;
+      for (var r = 0; r < ROWS; r++) {
+        for (var c = 0; c < COLS; c++) {
+          var v = cells[r][c];
+          if (v === 'wall') walls++;
+          else if (v === 'floor' || v === 'stairs') floors++;
+          else if (v === 'pillar') pillars++;
+          else if (v === 'door') doors++;
+          else if (v === 'window') windows++;
+        }
+      }
+    }
+    var area = walls + floors + pillars + doors + windows;
+    return { pav: state.floors.length, walls: walls, floors: floors, pillars: pillars, doors: doors, windows: windows, area: area };
+  }
+
+  function updateStats() {
+    var m = getMetrics();
+    document.getElementById('stFloors').textContent = m.pav;
+    document.getElementById('stWalls').textContent = m.walls + ' m';
+    document.getElementById('stArea').textContent = m.area + ' m²';
+    document.getElementById('stPillars').textContent = m.pillars;
+    document.getElementById('hdrSummary').textContent = m.pav + ' Pav. • ' + m.area + ' m²';
+  }
+
+  function saveCfg() {
+    state.cfg.height = parseFloat(document.getElementById('cfgHeight').value) || 2.8;
+    state.cfg.brick = document.getElementById('cfgBrick').value;
+    state.cfg.struct = document.getElementById('cfgStruct').value;
+    showToast('Configuração salva!');
+  }
+
+  function loadCasa() {
+    var g = emptyGrid('Térreo');
+    for (var r = 2; r <= 7; r++) {
+      for (var c = 2; c <= 9; c++) {
+        g.cells[r][c] = (r === 2 || r === 7 || c === 2 || c === 9) ? 'wall' : 'floor';
+      }
+    }
+    g.cells[7][5] = 'door';
+    g.cells[2][5] = 'window';
+    state.floors = [g];
+    state.currentFloor = 0;
+    renderFloors(); renderBoard(); updateStats();
+    showToast('Casa térrea carregada!');
+  }
+
+  function loadPredio() {
+    var g = emptyGrid('Térreo');
+    for (var r = 2; r <= 7; r++) {
+      for (var c = 2; c <= 9; c++) {
+        g.cells[r][c] = (r === 2 || r === 7 || c === 2 || c === 9) ? 'wall' : 'floor';
+      }
+    }
+    g.cells[2][2] = g.cells[2][9] = g.cells[7][2] = g.cells[7][9] = 'pillar';
+    g.cells[5][8] = 'stairs';
+    state.floors = [
+      g,
+      { name: '1º Andar', cells: g.cells.map(function (r) { return r.slice(); }) },
+      { name: '2º Andar', cells: g.cells
