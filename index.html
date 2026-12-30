@@ -27,7 +27,7 @@
       background: radial-gradient(circle at top right, #152238 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
     header {
@@ -56,7 +56,7 @@
     .tab-btn {
       background: var(--panel); border: 1px solid var(--border); color: var(--muted);
       padding: 11px 8px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; min-height: 44px;
+      cursor: pointer; min-height: 44px; touch-action: manipulation;
     }
     .tab-btn.active {
       background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(124,77,255,0.22));
@@ -82,15 +82,14 @@
     }
     .pill.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.14); }
 
-    .toolbox {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px;
-    }
+    .toolbox { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
     @media (min-width: 560px) { .toolbox { grid-template-columns: repeat(4, 1fr); } }
 
     .tool-btn {
       background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
       padding: 10px 6px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      touch-action: manipulation;
     }
     .tool-btn span.ico { font-size: 1.25rem; }
     .tool-btn.active { border-color: var(--ok); background: rgba(0, 230, 118, 0.16); }
@@ -107,6 +106,7 @@
       width: 30px; height: 30px; border-radius: 5px;
       background: #101724; border: 1px solid #1e2c44;
       display: grid; place-items: center; font-size: 14px; cursor: pointer;
+      touch-action: manipulation;
     }
     .cell.wall { background: #d84315; }
     .cell.pillar { background: #546e7a; }
@@ -118,6 +118,7 @@
     .btn {
       border: none; border-radius: 10px; padding: 10px 12px; font-weight: 700;
       font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      touch-action: manipulation;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #0091ea); color: #03101c; }
     .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
@@ -161,9 +162,14 @@
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: var(--ok); color: #052010; padding: 9px 18px; border-radius: 99px;
-      font-weight: 800; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 60;
+      font-weight: 800; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 60;
     }
     .toast.show { opacity: 1; }
+    .err-box {
+      margin-top: 10px; padding: 10px; border-radius: 10px;
+      background: rgba(255, 82, 82, 0.14); border: 1px solid var(--danger);
+      color: #ffd6d6; font-size: 0.78rem; display: none;
+    }
   </style>
 </head>
 <body>
@@ -183,14 +189,15 @@
 </header>
 
 <main class="container">
+  <div id="errBox" class="err-box"></div>
+
   <div class="tabs">
-    <button type="button" class="tab-btn active" id="tb-jogo" onclick="openTab('jogo')">🎮 1. Montar Planta</button>
-    <button type="button" class="tab-btn" id="tb-config" onclick="openTab('config')">⚙️ 2. Padrão da Obra</button>
-    <button type="button" class="tab-btn" id="tb-catalogo" onclick="openTab('catalogo')">🧱 3. Catálogo Geral</button>
-    <button type="button" class="tab-btn" id="tb-lista" onclick="openTab('lista')">🧾 4. Lista Total</button>
+    <button type="button" class="tab-btn active" data-tab="jogo">🎮 1. Montar Planta</button>
+    <button type="button" class="tab-btn" data-tab="config">⚙️ 2. Padrão da Obra</button>
+    <button type="button" class="tab-btn" data-tab="catalogo">🧱 3. Catálogo Geral</button>
+    <button type="button" class="tab-btn" data-tab="lista">🧾 4. Lista Total</button>
   </div>
 
-  <!-- ABA 1 -->
   <section id="tab-jogo" class="card">
     <h2>🎮 Estúdio de Construção (1 quadrado = 1m × 1m)</h2>
     <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Toque nos quadrados da grade para montar paredes, pisos, portas e andares.</p>
@@ -198,20 +205,20 @@
     <div class="floor-bar">
       <div class="floor-pills" id="floorPills"></div>
       <div class="floor-actions">
-        <button type="button" class="btn btn-secondary" onclick="addFloor(false)">+ Andar Vazio</button>
-        <button type="button" class="btn btn-secondary" onclick="addFloor(true)">📑 Duplicar Andar</button>
-        <button type="button" class="btn btn-secondary" style="color:var(--danger);" onclick="delFloor()">✖ Excluir Andar</button>
+        <button type="button" class="btn btn-secondary" id="btnAddFloor">+ Andar Vazio</button>
+        <button type="button" class="btn btn-secondary" id="btnDupFloor">📑 Duplicar Andar</button>
+        <button type="button" class="btn btn-secondary" id="btnDelFloor" style="color:var(--danger);">✖ Excluir Andar</button>
       </div>
     </div>
 
-    <div class="toolbox">
-      <button type="button" class="tool-btn active" id="tl-wall" onclick="setTool('wall')"><span class="ico">🧱</span>Parede</button>
-      <button type="button" class="tool-btn" id="tl-pillar" onclick="setTool('pillar')"><span class="ico">🏛️</span>Pilar</button>
-      <button type="button" class="tool-btn" id="tl-floor" onclick="setTool('floor')"><span class="ico">🟫</span>Piso / Laje</button>
-      <button type="button" class="tool-btn" id="tl-door" onclick="setTool('door')"><span class="ico">🚪</span>Porta</button>
-      <button type="button" class="tool-btn" id="tl-window" onclick="setTool('window')"><span class="ico">🪟</span>Janela</button>
-      <button type="button" class="tool-btn" id="tl-stairs" onclick="setTool('stairs')"><span class="ico">🪜</span>Escada</button>
-      <button type="button" class="tool-btn" id="tl-erase" onclick="setTool('erase')"><span class="ico">🧹</span>Borracha</button>
+    <div class="toolbox" id="toolbox">
+      <button type="button" class="tool-btn active" data-tool="wall"><span class="ico">🧱</span>Parede</button>
+      <button type="button" class="tool-btn" data-tool="pillar"><span class="ico">🏛️</span>Pilar</button>
+      <button type="button" class="tool-btn" data-tool="floor"><span class="ico">🟫</span>Piso / Laje</button>
+      <button type="button" class="tool-btn" data-tool="door"><span class="ico">🚪</span>Porta</button>
+      <button type="button" class="tool-btn" data-tool="window"><span class="ico">🪟</span>Janela</button>
+      <button type="button" class="tool-btn" data-tool="stairs"><span class="ico">🪜</span>Escada</button>
+      <button type="button" class="tool-btn" data-tool="erase"><span class="ico">🧹</span>Borracha</button>
     </div>
 
     <div class="board-wrap">
@@ -226,23 +233,22 @@
     </div>
 
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-      <button type="button" class="btn btn-secondary" onclick="loadCasa()">🏠 Casa Térrea</button>
-      <button type="button" class="btn btn-secondary" onclick="loadPredio()">🏢 Prédio 3 Andares</button>
-      <button type="button" class="btn btn-secondary" style="color:var(--danger);" onclick="limparTudo()">🗑️ Limpar</button>
+      <button type="button" class="btn btn-secondary" id="btnCasa">🏠 Casa Térrea</button>
+      <button type="button" class="btn btn-secondary" id="btnPredio">🏢 Prédio 3 Andares</button>
+      <button type="button" class="btn btn-secondary" id="btnLimpar" style="color:var(--danger);">🗑️ Limpar</button>
     </div>
   </section>
 
-  <!-- ABA 2 -->
   <section id="tab-config" class="card hidden">
     <h2>⚙️ Padrão da Obra</h2>
     <div class="grid-3">
       <div>
         <label>Altura por andar (m)</label>
-        <input id="cfgHeight" type="number" step="0.1" value="2.8" onchange="saveCfg()" />
+        <input id="cfgHeight" type="number" step="0.1" value="2.8" />
       </div>
       <div>
         <label>Tijolo / Bloco</label>
-        <select id="cfgBrick" onchange="saveCfg()">
+        <select id="cfgBrick">
           <option value="8f">Tijolo 8 furos (25 un/m²)</option>
           <option value="bloco">Bloco Concreto (12,5 un/m²)</option>
           <option value="celular">Bloco Celular (5,5 un/m²)</option>
@@ -250,7 +256,7 @@
       </div>
       <div>
         <label>Estrutura</label>
-        <select id="cfgStruct" onchange="saveCfg()">
+        <select id="cfgStruct">
           <option value="sapata">Casa / Sobrado</option>
           <option value="predio">Prédio (Concreto Armado)</option>
         </select>
@@ -258,18 +264,16 @@
     </div>
   </section>
 
-  <!-- ABA 3 -->
   <section id="tab-catalogo" class="card hidden">
     <h2>🧱 Catálogo de Materiais</h2>
-    <input id="catSearch" type="text" placeholder="Buscar material (ex: cimento, tijolo, telha)..." oninput="renderCatalog()" />
+    <input id="catSearch" type="text" placeholder="Buscar material (ex: cimento, tijolo, telha)..." />
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
-  <!-- ABA 4 -->
   <section id="tab-lista" class="card hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
       <h2 style="margin:0;">🧾 Lista Total & Orçamento</h2>
-      <button type="button" class="btn btn-primary" onclick="copyList()">📋 Copiar WhatsApp</button>
+      <button type="button" class="btn btn-primary" id="btnCopy">📋 Copiar WhatsApp</button>
     </div>
     <div class="table-wrap">
       <table>
@@ -289,183 +293,172 @@
 <div id="toast" class="toast">Pronto!</div>
 
 <script>
-  var ROWS = 10, COLS = 12;
-  var ICONS = { wall: '🧱', pillar: '🏛️', floor: '🟫', door: '🚪', window: '🪟', stairs: '🪜' };
-  var CATALOG = [
-    { stage: '1. Estrutura', name: 'Cimento CP-II (50 kg)', desc: 'Concreto, reboco e contrapiso.', yield: '~0,15 m³ concreto/saco' },
-    { stage: '1. Estrutura', name: 'Areia Média e Brita 1', desc: 'Base para concreto armado e argamassa.', yield: '0,72 m³ areia / 0,75 m³ brita' },
-    { stage: '1. Estrutura', name: 'Vergalhão CA-50 e Estribos CA-60', desc: 'Ferragem para pilares, vigas e lajes.', yield: 'Conforme nº de andares' },
-    { stage: '2. Alvenaria', name: 'Tijolo 8 furos / Bloco Concreto', desc: 'Vedação ou alvenaria estrutural.', yield: '12,5 a 25 un/m²' },
-    { stage: '3. Cobertura', name: 'Telhas Fibrocimento / Barro / Metálica', desc: 'Proteção superior da obra.', yield: '+20% inclinação' },
-    { stage: '4. Acabamento', name: 'Piso Cerâmico / Porcelanato + Tinta', desc: 'Revestimento final e pintura.', yield: '+10% a 12% recorte' }
-  ];
-
-  function emptyGrid(name) {
-    var cells = [];
-    for (var r = 0; r < ROWS; r++) {
-      var row = [];
-      for (var c = 0; c < COLS; c++) row.push('');
-      cells.push(row);
+  (function () {
+    var errBox = document.getElementById('errBox');
+    function showErr(msg) {
+      if (!errBox) return;
+      errBox.style.display = 'block';
+      errBox.textContent = 'Erro: ' + msg;
     }
-    return { name: name, cells: cells };
-  }
+    window.addEventListener('error', function (e) { showErr(e.message + ' (linha ' + e.lineno + ')'); });
 
-  var state = {
-    currentFloor: 0,
-    tool: 'wall',
-    cfg: { height: 2.8, brick: '8f', struct: 'sapata' },
-    prices: {},
-    floors: [emptyGrid('Térreo')]
-  };
+    var ROWS = 10, COLS = 12;
+    var ICONS = { wall: '🧱', pillar: '🏛️', floor: '🟫', door: '🚪', window: '🪟', stairs: '🪜' };
+    var CATALOG = [
+      { stage: '1. Estrutura', name: 'Cimento CP-II (50 kg)', desc: 'Concreto, reboco e contrapiso.', yield: '~0,15 m³ concreto/saco' },
+      { stage: '1. Estrutura', name: 'Areia Média e Brita 1', desc: 'Base para concreto armado e argamassa.', yield: '0,72 m³ areia / 0,75 m³ brita' },
+      { stage: '1. Estrutura', name: 'Vergalhão CA-50 e Estribos CA-60', desc: 'Ferragem para pilares, vigas e lajes.', yield: 'Conforme nº de andares' },
+      { stage: '2. Alvenaria', name: 'Tijolo 8 furos / Bloco Concreto', desc: 'Vedação ou alvenaria estrutural.', yield: '12,5 a 25 un/m²' },
+      { stage: '3. Cobertura', name: 'Telhas Fibrocimento / Barro / Metálica', desc: 'Proteção superior da obra.', yield: '+20% inclinação' },
+      { stage: '4. Acabamento', name: 'Piso Cerâmico / Porcelanato + Tinta', desc: 'Revestimento final e pintura.', yield: '+10% a 12% recorte' }
+    ];
 
-  function showToast(msg) {
-    var el = document.getElementById('toast');
-    el.textContent = msg;
-    el.className = 'toast show';
-    setTimeout(function () { el.className = 'toast'; }, 1800);
-  }
-
-  function openTab(tab) {
-    var ids = ['jogo', 'config', 'catalogo', 'lista'];
-    for (var i = 0; i < ids.length; i++) {
-      document.getElementById('tab-' + ids[i]).className = 'card' + (ids[i] === tab ? '' : ' hidden');
-      document.getElementById('tb-' + ids[i]).className = 'tab-btn' + (ids[i] === tab ? ' active' : '');
-    }
-    if (tab === 'catalogo') renderCatalog();
-    if (tab === 'lista') renderMaterials();
-  }
-
-  function setTool(tool) {
-    state.tool = tool;
-    var tools = ['wall', 'pillar', 'floor', 'door', 'window', 'stairs', 'erase'];
-    for (var i = 0; i < tools.length; i++) {
-      document.getElementById('tl-' + tools[i]).className = 'tool-btn' + (tools[i] === tool ? ' active' : '');
-    }
-  }
-
-  function renderFloors() {
-    var html = '';
-    for (var i = 0; i < state.floors.length; i++) {
-      html += '<button type="button" class="pill' + (i === state.currentFloor ? ' active' : '') + '" onclick="switchFloor(' + i + ')">' + state.floors[i].name + '</button>';
-    }
-    document.getElementById('floorPills').innerHTML = html;
-  }
-
-  function switchFloor(i) {
-    state.currentFloor = i;
-    renderFloors();
-    renderBoard();
-  }
-
-  function addFloor(dup) {
-    var idx = state.floors.length;
-    var name = idx + 'º Andar';
-    if (dup) {
-      var copy = state.floors[state.currentFloor].cells.map(function (r) { return r.slice(); });
-      state.floors.push({ name: name, cells: copy });
-      showToast(name + ' duplicado!');
-    } else {
-      state.floors.push(emptyGrid(name));
-      showToast(name + ' criado!');
-    }
-    state.currentFloor = idx;
-    renderFloors();
-    renderBoard();
-    updateStats();
-  }
-
-  function delFloor() {
-    if (state.floors.length <= 1) return showToast('Mantenha o Térreo');
-    state.floors.splice(state.currentFloor, 1);
-    for (var i = 0; i < state.floors.length; i++) {
-      state.floors[i].name = i === 0 ? 'Térreo' : i + 'º Andar';
-    }
-    state.currentFloor = Math.min(state.currentFloor, state.floors.length - 1);
-    renderFloors();
-    renderBoard();
-    updateStats();
-    showToast('Andar removido');
-  }
-
-  function tapCell(r, c) {
-    var grid = state.floors[state.currentFloor].cells;
-    grid[r][c] = state.tool === 'erase' ? '' : state.tool;
-    renderBoard();
-    updateStats();
-  }
-
-  function renderBoard() {
-    var grid = state.floors[state.currentFloor].cells;
-    var html = '';
-    for (var r = 0; r < ROWS; r++) {
-      for (var c = 0; c < COLS; c++) {
-        var v = grid[r][c];
-        html += '<div class="cell ' + v + '" onclick="tapCell(' + r + ',' + c + ')">' + (ICONS[v] || '') + '</div>';
+    function emptyGrid(name) {
+      var cells = [];
+      for (var r = 0; r < ROWS; r++) {
+        var row = [];
+        for (var c = 0; c < COLS; c++) row.push('');
+        cells.push(row);
       }
+      return { name: name, cells: cells };
     }
-    document.getElementById('gridBoard').innerHTML = html;
-  }
 
-  function getMetrics() {
-    var walls = 0, floors = 0, pillars = 0, doors = 0, windows = 0;
-    for (var i = 0; i < state.floors.length; i++) {
-      var cells = state.floors[i].cells;
+    var state = {
+      currentFloor: 0,
+      tool: 'wall',
+      cfg: { height: 2.8, brick: '8f', struct: 'sapata' },
+      prices: {},
+      floors: [emptyGrid('Térreo')]
+    };
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show';
+      setTimeout(function () { el.className = 'toast'; }, 1800);
+    }
+
+    function openTab(tab) {
+      var ids = ['jogo', 'config', 'catalogo', 'lista'];
+      for (var i = 0; i < ids.length; i++) {
+        document.getElementById('tab-' + ids[i]).className = 'card' + (ids[i] === tab ? '' : ' hidden');
+      }
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.className = 'tab-btn' + (b.dataset.tab === tab ? ' active' : '');
+      });
+      if (tab === 'catalogo') renderCatalog();
+      if (tab === 'lista') renderMaterials();
+    }
+
+    function setTool(tool) {
+      state.tool = tool;
+      document.querySelectorAll('.tool-btn').forEach(function (b) {
+        b.className = 'tool-btn' + (b.dataset.tool === tool ? ' active' : '');
+      });
+    }
+
+    function renderFloors() {
+      var html = '';
+      for (var i = 0; i < state.floors.length; i++) {
+        html += '<button type="button" class="pill' + (i === state.currentFloor ? ' active' : '') + '" data-floor="' + i + '">' + state.floors[i].name + '</button>';
+      }
+      document.getElementById('floorPills').innerHTML = html;
+    }
+
+    function addFloor(dup) {
+      var idx = state.floors.length;
+      var name = idx + 'º Andar';
+      if (dup) {
+        var copy = state.floors[state.currentFloor].cells.map(function (r) { return r.slice(); });
+        state.floors.push({ name: name, cells: copy });
+        showToast(name + ' duplicado!');
+      } else {
+        state.floors.push(emptyGrid(name));
+        showToast(name + ' criado!');
+      }
+      state.currentFloor = idx;
+      renderFloors(); renderBoard(); updateStats();
+    }
+
+    function delFloor() {
+      if (state.floors.length <= 1) return showToast('Mantenha o Térreo');
+      state.floors.splice(state.currentFloor, 1);
+      for (var i = 0; i < state.floors.length; i++) {
+        state.floors[i].name = i === 0 ? 'Térreo' : i + 'º Andar';
+      }
+      state.currentFloor = Math.min(state.currentFloor, state.floors.length - 1);
+      renderFloors(); renderBoard(); updateStats();
+      showToast('Andar removido');
+    }
+
+    function renderBoard() {
+      var grid = state.floors[state.currentFloor].cells;
+      var html = '';
       for (var r = 0; r < ROWS; r++) {
         for (var c = 0; c < COLS; c++) {
-          var v = cells[r][c];
-          if (v === 'wall') walls++;
-          else if (v === 'floor' || v === 'stairs') floors++;
-          else if (v === 'pillar') pillars++;
-          else if (v === 'door') doors++;
-          else if (v === 'window') windows++;
+          var v = grid[r][c];
+          html += '<div class="cell ' + v + '" data-r="' + r + '" data-c="' + c + '">' + (ICONS[v] || '') + '</div>';
         }
       }
+      document.getElementById('gridBoard').innerHTML = html;
     }
-    var area = walls + floors + pillars + doors + windows;
-    return { pav: state.floors.length, walls: walls, floors: floors, pillars: pillars, doors: doors, windows: windows, area: area };
-  }
 
-  function updateStats() {
-    var m = getMetrics();
-    document.getElementById('stFloors').textContent = m.pav;
-    document.getElementById('stWalls').textContent = m.walls + ' m';
-    document.getElementById('stArea').textContent = m.area + ' m²';
-    document.getElementById('stPillars').textContent = m.pillars;
-    document.getElementById('hdrSummary').textContent = m.pav + ' Pav. • ' + m.area + ' m²';
-  }
-
-  function saveCfg() {
-    state.cfg.height = parseFloat(document.getElementById('cfgHeight').value) || 2.8;
-    state.cfg.brick = document.getElementById('cfgBrick').value;
-    state.cfg.struct = document.getElementById('cfgStruct').value;
-    showToast('Configuração salva!');
-  }
-
-  function loadCasa() {
-    var g = emptyGrid('Térreo');
-    for (var r = 2; r <= 7; r++) {
-      for (var c = 2; c <= 9; c++) {
-        g.cells[r][c] = (r === 2 || r === 7 || c === 2 || c === 9) ? 'wall' : 'floor';
+    function getMetrics() {
+      var walls = 0, floors = 0, pillars = 0, doors = 0, windows = 0;
+      for (var i = 0; i < state.floors.length; i++) {
+        var cells = state.floors[i].cells;
+        for (var r = 0; r < ROWS; r++) {
+          for (var c = 0; c < COLS; c++) {
+            var v = cells[r][c];
+            if (v === 'wall') walls++;
+            else if (v === 'floor' || v === 'stairs') floors++;
+            else if (v === 'pillar') pillars++;
+            else if (v === 'door') doors++;
+            else if (v === 'window') windows++;
+          }
+        }
       }
+      var area = walls + floors + pillars + doors + windows;
+      return { pav: state.floors.length, walls: walls, floors: floors, pillars: pillars, doors: doors, windows: windows, area: area };
     }
-    g.cells[7][5] = 'door';
-    g.cells[2][5] = 'window';
-    state.floors = [g];
-    state.currentFloor = 0;
-    renderFloors(); renderBoard(); updateStats();
-    showToast('Casa térrea carregada!');
-  }
 
-  function loadPredio() {
-    var g = emptyGrid('Térreo');
-    for (var r = 2; r <= 7; r++) {
-      for (var c = 2; c <= 9; c++) {
-        g.cells[r][c] = (r === 2 || r === 7 || c === 2 || c === 9) ? 'wall' : 'floor';
-      }
+    function updateStats() {
+      var m = getMetrics();
+      document.getElementById('stFloors').textContent = m.pav;
+      document.getElementById('stWalls').textContent = m.walls + ' m';
+      document.getElementById('stArea').textContent = m.area + ' m²';
+      document.getElementById('stPillars').textContent = m.pillars;
+      document.getElementById('hdrSummary').textContent = m.pav + ' Pav. • ' + m.area + ' m²';
     }
-    g.cells[2][2] = g.cells[2][9] = g.cells[7][2] = g.cells[7][9] = 'pillar';
-    g.cells[5][8] = 'stairs';
-    state.floors = [
-      g,
-      { name: '1º Andar', cells: g.cells.map(function (r) { return r.slice(); }) },
-      { name: '2º Andar', cells: g.cells
+
+    function saveCfg() {
+      state.cfg.height = parseFloat(document.getElementById('cfgHeight').value) || 2.8;
+      state.cfg.brick = document.getElementById('cfgBrick').value;
+      state.cfg.struct = document.getElementById('cfgStruct').value;
+      showToast('Configuração salva!');
+    }
+
+    function loadCasa() {
+      var g = emptyGrid('Térreo');
+      for (var r = 2; r <= 7; r++) {
+        for (var c = 2; c <= 9; c++) {
+          g.cells[r][c] = (r === 2 || r === 7 || c === 2 || c === 9) ? 'wall' : 'floor';
+        }
+      }
+      g.cells[7][5] = 'door';
+      g.cells[2][5] = 'window';
+      state.floors = [g];
+      state.currentFloor = 0;
+      renderFloors(); renderBoard(); updateStats();
+      showToast('Casa térrea carregada!');
+    }
+
+    function loadPredio() {
+      var g = emptyGrid('Térreo');
+      for (var r = 2; r <= 7; r++) {
+        for (var c = 2; c <= 9; c++) {
+          g.cells[r][c] = (r === 2 || r === 7 || c === 2 || c === 9) ? 'wall' : 'floor';
+        }
+      }
+      g.cells[2][2] = g.cells[2][9] = g.cells[7][2] = g.cells[7][9] = 'pillar';
+      g.cells[5][8] 
