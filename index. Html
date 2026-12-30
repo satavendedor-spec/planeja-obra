@@ -70,10 +70,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 640px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
       .tabs { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -84,7 +83,6 @@
     }
     input:focus, select:focus { border-color: var(--accent); }
 
-    /* GAME / BUILDER TOOLBAR */
     .floor-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 8px; background: var(--panel-2); padding: 10px; border-radius: 11px;
@@ -115,7 +113,7 @@
 
     .board-wrap {
       overflow: auto; background: #06090f; border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; touch-action: manipulation;
+      border-radius: 12px; padding: 10px; touch-action: none;
     }
     .grid-board {
       display: grid;
@@ -144,7 +142,7 @@
       font-size: 0.86rem; cursor: pointer; display: inline-flex; align-items: center;
       justify-content: center; gap: 6px; transition: 0.2s;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), #0091ea); color: #03101c; width: 100%; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #0091ea); color: #03101c; }
     .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
 
@@ -156,7 +154,6 @@
     .stat-box .num { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
     .stat-box .lbl { font-size: 0.72rem; color: var(--muted); }
 
-    /* CATALOG & MATERIALS */
     .cat-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
     .mat-card {
@@ -168,10 +165,18 @@
     .mat-card .desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
     .mat-card .yield { font-size: 0.75rem; color: var(--ok); margin-top: 3px; font-weight: 600; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 560px; }
     th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 0.73rem; text-transform: uppercase; }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
     .qty { color: var(--ok); font-weight: 800; white-space: nowrap; }
+    .price-input { width: 92px; padding: 5px 7px; font-size: 0.82rem; }
+    .total-bar {
+      margin-top: 12px; padding: 12px; border-radius: 11px;
+      background: var(--panel-2); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .total-val { font-size: 1.15rem; font-weight: 800; color: var(--ok); }
 
     .hidden { display: none; }
     .toast {
@@ -194,7 +199,7 @@
     </div>
   </div>
   <div style="text-align:right; font-size:0.74rem; color:var(--muted);">
-    <strong id="hdrSummary" style="color:var(--accent);">1 Andar • 0 m²</strong><br>
+    <strong id="hdrSummary" style="color:var(--accent);">1 Pav. • 0 m²</strong><br>
     100% Gratuito
   </div>
 </header>
@@ -207,7 +212,6 @@
     <button class="tab-btn" onclick="openTab('lista', this)">🧾 4. Lista Total</button>
   </div>
 
-  <!-- ABA 1: JOGO DE CONSTRUÇÃO -->
   <section id="tab-jogo" class="card">
     <h2>
       <span>🎮 Estúdio de Construção (Cada quadrado = 1m × 1m)</span>
@@ -218,7 +222,8 @@
       <div class="floor-pills" id="floorPills"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn btn-secondary btn-sm" onclick="addFloor(false)">+ Andar Vazio</button>
-        <button class="btn btn-secondary btn-sm" onclick="addFloor(true)">📑 Duplicar Andar (Prédio)</button>
+        <button class="btn btn-secondary btn-sm" onclick="addFloor(true)">📑 Duplicar Andar</button>
+        <button class="btn btn-secondary btn-sm" style="color:var(--danger);" onclick="removeCurrentFloor()">✖ Excluir Andar</button>
       </div>
     </div>
 
@@ -250,13 +255,12 @@
     </div>
   </section>
 
-  <!-- ABA 2: PADRÃO DA OBRA -->
   <section id="tab-config" class="card hidden">
     <h2>⚙️ Especificações Técnicas da Construção</h2>
     <div class="grid-3">
       <div>
         <label>Pé-direito (Altura por andar em m)</label>
-        <input id="cfgHeight" type="number" step="0.1" value="2.8" onchange="saveCfg()" />
+        <input id="cfgHeight" type="number" step="0.1" min="1.8" max="6" value="2.8" onchange="saveCfg()" />
       </div>
       <div>
         <label>Tipo de Bloco / Tijolo</label>
@@ -308,7 +312,6 @@
     <p class="note">As alterações aqui recalculam automaticamente toda a aba <strong>4. Lista Total</strong> para todos os andares desenhados.</p>
   </section>
 
-  <!-- ABA 3: CATÁLOGO COMPLETO DE MATERIAIS -->
   <section id="tab-catalogo" class="card hidden">
     <h2>🧱 Enciclopédia de Materiais da Construção Civil</h2>
     <input id="catSearch" type="text" placeholder="Buscar material (ex: vergalhão, impermeabilizante, PVC, disjuntor, porcelanato...)" oninput="renderCatalog()" style="margin-bottom:10px;" />
@@ -316,23 +319,30 @@
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
-  <!-- ABA 4: LISTA TOTAL DE MATERIAIS -->
   <section id="tab-lista" class="card hidden">
     <h2>
-      <span>🧾 Lista Completa de Materiais & Quantitativos</span>
-      <button class="btn btn-primary btn-sm" style="width:auto;" onclick="copyWhatsApp()">📋 Copiar p/ WhatsApp</button>
+      <span>🧾 Lista Completa de Materiais & Orçamento</span>
+      <button class="btn btn-primary btn-sm" onclick="copyWhatsApp()">📋 Copiar p/ WhatsApp</button>
     </h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Etapa</th>
-          <th>Material</th>
-          <th>Quantidade Estimada</th>
-        </tr>
-      </thead>
-      <tbody id="matTableBody"></tbody>
-    </table>
-    <p class="note">* Inclui margens técnicas de perda (10% tijolos/areia, 10–12% pisos, 15% fios/cabos) e desconto automático de vãos de portas e janelas.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Etapa</th>
+            <th>Material</th>
+            <th>Quantidade</th>
+            <th>Preço Unit. (R$)</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="matTableBody"></tbody>
+      </table>
+    </div>
+    <div class="total-bar">
+      <span style="color:var(--muted); font-size:0.85rem;">Estimativa total com preços informados:</span>
+      <span class="total-val" id="totalBudget">R$ 0,00</span>
+    </div>
+    <p class="note">* Inclui margens técnicas de perda (10% tijolos/areia, 10–12% pisos, 15% fios/cabos) e desconto de vãos de portas e janelas.</p>
   </section>
 </main>
 
@@ -340,6 +350,8 @@
 
 <script>
   const ROWS = 12, COLS = 16;
+  const STORAGE_KEY = 'obratech_studio_v3';
+
   const CATALOG = [
     { stage: '1. Fundação & Estrutura', name: 'Cimento Portland CP-II / CP-IV (50 kg)', desc: 'Aglomerante base para concreto de sapatas, pilares, vigas, lajes e argamassas.', yield: '1 saco rende ~0,15 m³ de concreto estrutural' },
     { stage: '1. Fundação & Estrutura', name: 'Areia Média e Grossa Lavada', desc: 'Agregado miúdo para concreto armado, chapisco, reboco e contrapiso.', yield: '0,72 m³ por m³ de concreto' },
@@ -359,7 +371,4 @@
     { stage: '3. Cobertura & Telhado', name: 'Madeiramento (Vigas, Caibros, Ripas) & Rufos', desc: 'Estrutura de apoio do telhado + calhas/rufos galvanizados contra infiltração.', yield: 'Conforme inclinação (15% a 35%)' },
     { stage: '4. Reboco & Regularização', name: 'Cal Hidratada (20 kg) / Aditivo Plastificante', desc: 'Dá liga e evita trincas na massa de reboco interno e externo.', yield: '~1 saco de cal para cada 16 m²' },
     { stage: '4. Reboco & Regularização', name: 'Argamassa de Contrapiso / Regularização', desc: 'Nivela a laje ou solo antes de assentar piso cerâmico ou porcelanato.', yield: '~13,5 kg cimento + 0,038 m³ areia por m²' },
-    { stage: '5. Pisos & Revestimentos', name: 'Piso Cerâmico / Porcelanato / Azulejo', desc: 'Acabamento de chão e paredes molhadas (banheiro, cozinha, área de serviço).', yield: 'Área líquida + 10% a 15% recorte' },
-    { stage: '5. Pisos & Revestimentos', name: 'Argamassa Colante (AC-I, AC-II, AC-III)', desc: 'AC-I áreas internas secas; AC-II externas; AC-III porcelanatos e grandes formatos.', yield: '1 saco 20 kg rende ~3,5 a 4 m²' },
-    { stage: '5. Pisos & Revestimentos', name: 'Rejunte Flexível / Acrílico / Epóxi', desc: 'Veda as juntas entre peças evitando infiltração e dilatação.', yield: '~0,35 a 0,5 kg/m²' },
-    { stage: '6. Hidráulica & Elétrica', name: 'Tubos PVC Soldável (25mm/32mm) e Esgoto (50/100mm)', desc: 'Rede de água fria, esgoto sanitário, ralos sifonados, joelhos, tês e reg
+    { stage: '5. Pisos & Revestimentos', name: 'Piso Cerâmico / Porcelanato / Azulejo', desc: 'Acabamento de chão e paredes molhadas (banheiro, cozinha, área de serviço).', yield: 'Área líquida + 10% a 15%
